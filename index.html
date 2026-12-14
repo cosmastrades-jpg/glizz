@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#112b45" />
+    <meta
+      name="description"
+      content="ClubPay is a waiter-friendly payment desk for prompts, confirmations, and cumulative sales."
+    />
+    <title>ClubPay — Payments desk</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="clubpay-app" id="clubpay-app">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true"><span>C</span><span>P</span></div>
+          <div>
+            <div class="brand-name">ClubPay</div>
+            <div class="brand-caption">Payments desk</div>
+          </div>
+          <button class="sidebar-close" id="close-sidebar" type="button" aria-label="Close navigation">×</button>
+        </div>
+
+        <div class="shift-card">
+          <div class="shift-card-top"><span class="live-indicator"></span>Live shift <span class="shift-time">23:18</span></div>
+          <div class="shift-card-value" id="sidebar-total">KSh 0</div>
+          <div class="shift-card-meta" id="sidebar-sales-count">0 confirmed sales tonight</div>
+        </div>
+
+        <div class="nav-section-label">Workspace</div>
+        <nav class="primary-nav">
+          <button class="nav-item active" data-view="overview" type="button"><span class="nav-icon">⌂</span><span>Overview</span></button>
+          <button class="nav-item" data-view="payments" type="button"><span class="nav-icon">▣</span><span>Take payment</span><span class="nav-badge hidden" id="pending-badge">0</span></button>
+          <button class="nav-item" data-view="transactions" type="button"><span class="nav-icon">▤</span><span>Transactions</span></button>
+          <button class="nav-item" data-view="team" type="button"><span class="nav-icon">◉</span><span>Team</span></button>
+        </nav>
+
+        <div class="nav-section-label nav-section-spaced">Manage</div>
+        <nav class="primary-nav">
+          <button class="nav-item" data-view="transactions" type="button"><span class="nav-icon">▥</span><span>Reports</span></button>
+          <button class="nav-item" data-view="team" type="button"><span class="nav-icon">✓</span><span>Security</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="support-card"><span class="support-icon">?</span><span><strong>Need a hand?</strong><small>Contact your ops lead</small></span><span>↗</span></div>
+          <button class="profile-card" data-view="team" type="button"><span class="avatar avatar-teal avatar-small">MO</span><span class="profile-copy"><strong>Maya Okafor</strong><small>Floor lead</small></span><span>⌄</span></button>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <button class="mobile-menu" id="open-sidebar" type="button" aria-label="Open navigation">☰</button>
+          <div class="breadcrumbs"><span>Operations</span><span>/</span><strong id="current-section">Overview</strong></div>
+          <div class="topbar-actions"><span class="demo-pill"><span class="demo-dot"></span>Demo environment</span><button class="icon-button" type="button" aria-label="Notifications">♧<span class="notification-dot"></span></button><span class="topbar-avatar">MO</span></div>
+        </header>
+
+        <div class="content-scroll" id="app-content" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <div class="modal-root" id="modal-root"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
